@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Library — PaperRec{% endblock %}
+{% block content %}
+
+<section class="stats" id="stats"></section>
+
+<section class="card">
+  <h2>Add a paper</h2>
+  <div class="row">
+    <input id="arxiv-input" type="text" placeholder="arXiv ID, paper URL, or blog URL (e.g. 2310.11511 or https://yumoxu.notion.site/…)"  style="flex:1">
+    <button id="import-arxiv" class="primary">Import</button>
+  </div>
+  <details style="margin-top:.75rem">
+    <summary>… or add manually</summary>
+    <div class="grid">
+      <input id="m-title" placeholder="Title*">
+      <input id="m-authors" placeholder="Authors">
+      <input id="m-url" placeholder="URL">
+      <input id="m-tags" placeholder="Tags (comma-separated)">
+      <textarea id="m-abstract" placeholder="Abstract" rows="3" style="grid-column:1/-1"></textarea>
+      <button id="add-manual" class="primary" style="grid-column:1/-1">Add paper</button>
+    </div>
+  </details>
+</section>
+
+<section class="card">
+  <div class="row toolbar">
+    <input id="search" type="search" placeholder="Search title, authors, abstract, tags…" style="flex:1">
+    <select id="status-filter">
+      <option value="all">All</option>
+      <option value="to_read">To read</option>
+      <option value="reading">Reading</option>
+      <option value="read">Read</option>
+      <option value="archived">Archived</option>
+    </select>
+  </div>
+  <table class="papers">
+    <thead>
+      <tr>
+        <th>Title</th><th>Authors</th><th>Status</th><th>Rating</th><th>Added</th><th></th>
+      </tr>
+    </thead>
+    <tbody id="papers-body"></tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h2>Recent activity</h2>
+  <ul id="activity-list" class="activity"></ul>
+</section>
+
+{% endblock %}
+{% block scripts %}
+<script>
+  PaperRec.initLibraryPage();
+</script>
+{% endblock %}

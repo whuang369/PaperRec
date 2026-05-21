@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Paper — PaperRec{% endblock %}
+{% block content %}
+
+<a href="/" class="back">&larr; Back to library</a>
+
+<section class="card paper-detail">
+  <h1 id="p-title">…</h1>
+  <p class="muted" id="p-authors"></p>
+  <p class="muted" id="p-meta"></p>
+  <p id="p-links"></p>
+  <p id="p-abstract" class="abstract"></p>
+  <div class="row controls">
+    <label>Status
+      <select id="p-status">
+        <option value="to_read">To read</option>
+        <option value="reading">Reading</option>
+        <option value="read">Read</option>
+        <option value="archived">Archived</option>
+      </select>
+    </label>
+    <label>Rating
+      <select id="p-rating">
+        <option value="">—</option>
+        <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+      </select>
+    </label>
+    <label style="flex:1">Tags
+      <input id="p-tags" placeholder="comma-separated">
+    </label>
+    <button id="save-meta" class="primary">Save</button>
+    <button id="delete-paper" class="danger">Delete</button>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Notes <span class="muted" id="note-meta"></span></h2>
+  <textarea id="note-content" rows="14" placeholder="Markdown supported…"></textarea>
+  <div class="row">
+    <button id="save-note" class="primary">Save note</button>
+    <span class="muted" id="note-status"></span>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Activity</h2>
+  <ul id="activity-list" class="activity"></ul>
+</section>
+
+{% endblock %}
+{% block scripts %}
+<script>
+  PaperRec.initPaperPage({{ paper_id }});
+</script>
+{% endblock %}

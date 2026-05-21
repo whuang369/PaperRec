@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Settings — PaperRec{% endblock %}
+{% block content %}
+
+<a href="/" class="back">&larr; Back to library</a>
+
+<section class="card">
+  <h1>Recommendation Settings</h1>
+  <p class="muted">These guide the daily recommender. Changes take effect on the next run.</p>
+
+  <div class="grid">
+    <label style="grid-column:1/-1">
+      Personal prompt
+      <textarea id="pref-prompt" rows="6" placeholder="Describe your research interests in detail…"></textarea>
+      <small class="muted">Used as the main signal of your interests. Be specific.</small>
+    </label>
+
+    <label style="grid-column:1/-1">
+      Keywords
+      <input id="pref-keywords" placeholder="comma-separated keywords">
+      <small class="muted">Weighted heavily. Drives arXiv keyword search and scoring.</small>
+    </label>
+
+    <label>
+      arXiv categories
+      <input id="pref-cats" placeholder="cs.AI,cs.CL,cs.LG,…">
+      <small class="muted">Recent submissions in these categories are scanned.</small>
+    </label>
+
+    <label>
+      Days back
+      <input id="pref-days" type="number" min="1" max="30">
+      <small class="muted">How far back to scan for new arXiv submissions.</small>
+    </label>
+
+    <label>
+      Max recommendations
+      <input id="pref-max" type="number" min="1" max="100">
+    </label>
+  </div>
+  <div class="row" style="margin-top:1rem">
+    <button id="save-prefs" class="primary">Save settings</button>
+    <span class="muted" id="prefs-status"></span>
+  </div>
+</section>
+
+{% endblock %}
+{% block scripts %}
+<script>
+  PaperRec.initSettingsPage();
+</script>
+{% endblock %}

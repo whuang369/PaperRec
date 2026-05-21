@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Paper Reader{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <a href="/"><strong>📚 PaperRec</strong></a>
+      <span class="muted">your personal paper reading system</span>
+    </div>
+    <nav>
+      <a href="/">Library</a>
+      <a href="/recommendations">Recommendations</a>
+      <a href="/settings">Settings</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer muted">
+    <small>SQLite local · arXiv + Google Scholar · {{ '' }}</small>
+  </footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

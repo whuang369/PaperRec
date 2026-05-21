@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Recommendations — PaperRec{% endblock %}
+{% block content %}
+
+<a href="/" class="back">&larr; Back to library</a>
+
+<section class="card">
+  <div class="row">
+    <h1 style="flex:1">Daily Recommendations</h1>
+    <button id="run-now" class="primary">Run recommender now</button>
+  </div>
+  <p class="muted">Files are written to <code>./recommendations/YYYY-MM-DD.md</code>. You can also schedule
+    <code>python daily_recommend.py</code> via cron or a Cowork scheduled task.</p>
+  <div class="row">
+    <select id="file-select" style="flex:1"></select>
+    <span class="muted" id="run-status"></span>
+  </div>
+</section>
+
+<section class="card">
+  <pre id="md-preview" class="markdown-preview">Select or generate a recommendation file…</pre>
+</section>
+
+{% endblock %}
+{% block scripts %}
+<script>
+  PaperRec.initRecommendationsPage();
+</script>
+{% endblock %}
